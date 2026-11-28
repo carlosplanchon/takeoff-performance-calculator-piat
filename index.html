@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title x-text="t('page_title')"></title>
     <link rel="icon" type="image/png" href="assets/light_aircraft_favicon.png">
-    <link rel="stylesheet" href="assets/tailwind.css?v=2383c0ec">
+    <link rel="stylesheet" href="assets/tailwind.css?v=5a6feadc">
     <!-- Alpine JS (v3.15.12 pinned, served locally so the app works offline) -->
     <script defer src="assets/alpinejs-3.15.12.min.js"></script>
     <style>
@@ -80,7 +80,7 @@
 
             <!-- Inputs column -->
             <div class="bg-white p-6 rounded-xl shadow-lg">
-                <h2 class="text-2xl font-bold mb-6 border-b pb-3" x-text="t('inputs_title')"></h2>
+                <h2 class="text-2xl font-bold mb-6 border-b pb-3 border-gray-200" x-text="t('inputs_title')"></h2>
 
                 <!-- Units and available runway -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
@@ -123,12 +123,12 @@
                     <!-- Computed Components Display -->
                     <!-- The dangerous condition is the headline: with tailwind the cell flips label and turns red -->
                     <div class="mt-4 pt-3 border-t border-gray-200 grid grid-cols-2 gap-2 text-sm">
-                        <div class="p-2 rounded-sm border text-center" :class="wind_kts < 0 ? 'bg-red-50 border-red-300' : 'bg-white'">
+                        <div class="p-2 rounded-sm border text-center" :class="wind_kts < 0 ? 'bg-red-50 border-red-300' : 'bg-white border-gray-200'">
                             <span class="block text-xs uppercase" :class="wind_kts < 0 ? 'text-red-600 font-bold' : 'text-gray-500'" x-text="wind_kts < 0 ? t('comp_tailwind') : t('comp_headwind')"></span>
                             <span class="font-bold text-lg" :class="wind_kts < 0 ? 'text-red-600' : (wind_kts > 0 ? 'text-blue-600' : 'text-gray-700')" x-text="windPending ? '---' : Math.abs(wind_kts).toFixed(1) + ' kts'"></span>
                             <span class="block text-xs text-gray-500" x-show="windPending" x-text="t('wind_pending_hint')"></span>
                         </div>
-                        <div class="p-2 rounded-sm border text-center" :class="crosswind_kts > 18 ? 'bg-red-50 border-red-300' : 'bg-white'">
+                        <div class="p-2 rounded-sm border text-center" :class="crosswind_kts > 18 ? 'bg-red-50 border-red-300' : 'bg-white border-gray-200'">
                             <span class="block text-xs text-gray-500 uppercase" x-text="t('comp_crosswind')"></span>
                             <span class="font-bold text-lg" :class="crosswind_kts > 18 ? 'text-red-600' : 'text-gray-800'" x-text="windPending ? '---' : crosswind_kts.toFixed(1) + ' kts'"></span>
                             <span class="block text-xs text-gray-500" x-show="crosswind_from !== null" x-text="crosswind_from === 'left' ? t('comp_from_left') : t('comp_from_right')"></span>
@@ -307,14 +307,14 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 text-sm">
                 <!-- Ground roll column -->
                 <div>
-                    <h3 class="font-bold text-lg text-center border-b pb-2 mb-2" x-text="t('ground_roll_label')"></h3>
+                    <h3 class="font-bold text-lg text-center border-b pb-2 mb-2 border-gray-200" x-text="t('ground_roll_label')"></h3>
                     <div class="space-y-1">
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_base_dist')"></span> <span x-text="format(breakdown.base_Lo_groundRoll)"></span></div>
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_temp_dist')"></span> <span x-text="format(breakdown.tempEffect_Lt_groundRoll)"></span></div>
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_elev_dist')"></span> <span x-text="format(breakdown.elevationEffect_Lh_groundRoll)"></span></div>
-                        <div class="flex justify-between border-t pt-1 mt-1"><span class="font-semibold" x-text="t('breakdown_subtotal1')"></span> <span class="font-semibold" x-text="format(breakdown.elevationEffect_Lh_groundRoll + breakdown.tempEffect_Lt_groundRoll - breakdown.base_Lo_groundRoll)"></span></div>
+                        <div class="flex justify-between border-t pt-1 mt-1 border-gray-200"><span class="font-semibold" x-text="t('breakdown_subtotal1')"></span> <span class="font-semibold" x-text="format(breakdown.elevationEffect_Lh_groundRoll + breakdown.tempEffect_Lt_groundRoll - breakdown.base_Lo_groundRoll)"></span></div>
                         <div class="flex justify-between" :class="breakdown.safetyMargin > 1 ? 'text-orange-600' : 'text-gray-600'"><span class="text-gray-600" x-text="t('safety_margin')"></span> <span x-text="breakdown.safetyMargin.toFixed(2) + 'x'"></span></div>
-                        <div class="flex justify-between border-t pt-1 mt-1"><span class="font-semibold" x-text="t('breakdown_subtotal_density')"></span> <span class="font-semibold" x-text="format(breakdown.subtotal_density_groundRoll)"></span></div>
+                        <div class="flex justify-between border-t pt-1 mt-1 border-gray-200"><span class="font-semibold" x-text="t('breakdown_subtotal_density')"></span> <span class="font-semibold" x-text="format(breakdown.subtotal_density_groundRoll)"></span></div>
                         <div class="flex justify-between" :class="breakdown.windFactor_Gr === 1 ? 'text-gray-600' : breakdown.windFactor_Gr < 1 ? 'text-green-600' : 'text-red-600'">
                             <span class="text-gray-600" x-text="t('wind_factor_text')"></span>
                             <span x-text="breakdown.windFactor_Gr.toFixed(3) + 'x'"></span>
@@ -326,14 +326,14 @@
                 </div>
                 <!-- Obstacle distance column -->
                 <div>
-                    <h3 class="font-bold text-lg text-center border-b pb-2 mb-2" x-text="t('obstacle_dist_label')"></h3>
+                    <h3 class="font-bold text-lg text-center border-b pb-2 mb-2 border-gray-200" x-text="t('obstacle_dist_label')"></h3>
                      <div class="space-y-1">
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_base_dist')"></span> <span x-text="format(breakdown.base_Lo_obstacle)"></span></div>
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_temp_dist')"></span> <span x-text="format(breakdown.tempEffect_Lt_obstacle)"></span></div>
                         <div class="flex justify-between"><span class="text-gray-600" x-text="t('breakdown_elev_dist')"></span> <span x-text="format(breakdown.elevationEffect_Lh_obstacle)"></span></div>
-                        <div class="flex justify-between border-t pt-1 mt-1"><span class="font-semibold" x-text="t('breakdown_subtotal1')"></span> <span class="font-semibold" x-text="format(breakdown.elevationEffect_Lh_obstacle + breakdown.tempEffect_Lt_obstacle - breakdown.base_Lo_obstacle)"></span></div>
+                        <div class="flex justify-between border-t pt-1 mt-1 border-gray-200"><span class="font-semibold" x-text="t('breakdown_subtotal1')"></span> <span class="font-semibold" x-text="format(breakdown.elevationEffect_Lh_obstacle + breakdown.tempEffect_Lt_obstacle - breakdown.base_Lo_obstacle)"></span></div>
                         <div class="flex justify-between" :class="breakdown.safetyMargin > 1 ? 'text-orange-600' : 'text-gray-600'"><span class="text-gray-600" x-text="t('safety_margin')"></span> <span x-text="breakdown.safetyMargin.toFixed(2) + 'x'"></span></div>
-                        <div class="flex justify-between border-t pt-1 mt-1"><span class="font-semibold" x-text="t('breakdown_subtotal_density')"></span> <span class="font-semibold" x-text="format(breakdown.subtotal_density_obstacle)"></span></div>
+                        <div class="flex justify-between border-t pt-1 mt-1 border-gray-200"><span class="font-semibold" x-text="t('breakdown_subtotal_density')"></span> <span class="font-semibold" x-text="format(breakdown.subtotal_density_obstacle)"></span></div>
                         <div class="flex justify-between" :class="breakdown.windFactor_Obs === 1 ? 'text-gray-600' : breakdown.windFactor_Obs < 1 ? 'text-green-600' : 'text-red-600'">
                             <span class="text-gray-600" x-text="t('wind_factor_text')"></span>
                             <span x-text="breakdown.windFactor_Obs.toFixed(3) + 'x'"></span>

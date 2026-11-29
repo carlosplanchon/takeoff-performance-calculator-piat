@@ -1133,11 +1133,29 @@
             document.getElementById('qunit-container').style.display = 'block';
             const qunitCss = document.createElement('link');
             qunitCss.rel = 'stylesheet';
-            qunitCss.href = 'assets/qunit-2.26.0.css';
+            qunitCss.href = 'assets/qunit-3.0.0.css';
             document.head.appendChild(qunitCss);
             const qunitScript = document.createElement('script');
-            qunitScript.src = 'assets/qunit-2.26.0.js';
+            qunitScript.src = 'assets/qunit-3.0.0.js';
             qunitScript.onload = function() {
+                // QUnit 3's reporter counts tests, not assertions. run_tests.sh,
+                // verification/run_mutations.py and VERIFICATION.md count
+                // assertions, so the page writes that summary itself, in the
+                // wording QUnit 2's reporter used.
+                let assertionsPassed = 0;
+                let assertionsFailed = 0;
+                QUnit.on('assertion', function(assertion) {
+                    if (assertion.passed) { assertionsPassed++; } else { assertionsFailed++; }
+                });
+                QUnit.on('runEnd', function(runEnd) {
+                    // An error outside every test fails the run without failing
+                    // an assertion; it must not read as green.
+                    const failed = assertionsFailed || (runEnd.status === 'failed' ? 1 : 0);
+                    const summary = document.createElement('p');
+                    summary.id = 'assertion-summary';
+                    summary.textContent = `${assertionsPassed} assertions of ${assertionsPassed + failed} passed, ${failed} failed`;
+                    document.getElementById('qunit').after(summary);
+                });
                 runTests();
             };
             document.body.appendChild(qunitScript);

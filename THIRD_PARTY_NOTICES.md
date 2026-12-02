@@ -10,8 +10,8 @@ file, since it is identical in each case apart from the copyright line.
 
 ## Alpine.js
 
-- Version: 3.17.5
-- Redistributed as: `assets/alpinejs-3.17.5.min.js`
+- Version: 3.17.6
+- Redistributed as: `assets/alpinejs-3.17.6.min.js`
 - License: MIT
 - Copyright: Copyright (c) 2019-2025 Caleb Porzio and contributors
 - Home: https://alpinejs.dev
